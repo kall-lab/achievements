@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js">
+</head>
+<body>
+  <main class="container">
+    <header><h1 class="site-title">Achievements</h1><p class="site-subtitle">Conquistas do OC Atelier</p></header>
+    <a class="feed-link" id="atelier" href="https://kall-lab.github.io/atelier/">Voltar para o OC Atelier</a>
+    <section id="login" class="form-card" hidden>
+      <button id="sso" type="button" class="btn-next">Entrar com OC Atelier</button>
+      <button id="google" type="button" class="btn-secondary" style="width:100%;margin:10px 0">Continuar com Google</button>
+      <form id="form">
+        <div class="field"><input id="email" type="email" placeholder="E-mail" aria-label="E-mail" required autocomplete="email"></div>
+        <div class="field"><input id="senha" type="password" placeholder="Senha" aria-label="Senha" required autocomplete="current-password"></div>
+        <label class="check"><input id="ver" type="checkbox"> Mostrar senha</label>
+        <button class="btn-next">Entrar</button>
+      </form>
+    </section>
+    <p id="status" class="field-hint" role="status">Carregando...</p>
+    <section id="painel" hidden>
+      <div class="account-bar"><span id="quem" class="account-mode"></span><button id="sair" type="button" class="btn-ghost">Sair</button></div>
+      <button id="criar" type="button" class="btn-create" hidden>Abrir o editor</button>
+      <div id="resumo"></div>
+      <div id="lista"></div>
+      <div id="admin"></div>
+    </section>
+  </main>
+  <script>
+    // se algum arquivo faltar, avisa qual em vez de ficar carregando
+    addEventListener("error", (e) => {
+      const alvo = e.target?.src; // só arquivo que não carregou
+      if (alvo) document.getElementById("status").textContent = "Não foi possível carregar: " + alvo;
+    }, true);
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
